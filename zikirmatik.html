@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dijital Zikirmatik</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f7f6;
+        }
+
+        .container {
+            display: flex;
+            gap: 10px; /* Kutular arası yaklaşık 1 cm boşluk */
+            margin-bottom: 50px;
+        }
+
+        .zikir-box {
+            background: white;
+            border: 2px solid #2c3e50;
+            border-radius: 15px;
+            padding: 20px;
+            width: 150px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            height: 30px;
+        }
+
+        .counter {
+            font-size: 3rem;
+            margin: 10px 0;
+            color: #27ae60;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #3498db;
+        }
+
+        button:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .reset-container {
+            text-align: center;
+        }
+
+        .reset-btn {
+            background-color: #e74c3c;
+            padding: 15px 30px;
+            font-weight: bold;
+            border-radius: 50px;
+        }
+
+        .reset-btn:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="zikir-box">
+            <div class="title">Subhanallah</div>
+            <div id="count1" class="counter">0</div>
+            <button id="btn1" onclick="artir('count1', 'btn1')">Çek</button>
+        </div>
+
+        <div class="zikir-box">
+            <div class="title">Elhamdulillah</div>
+            <div id="count2" class="counter">0</div>
+            <button id="btn2" onclick="artir('count2', 'btn2')">Çek</button>
+        </div>
+
+        <div class="zikir-box">
+            <div class="title">Allahu Ekber</div>
+            <div id="count3" class="counter">0</div>
+            <button id="btn3" onclick="artir('count3', 'btn3')">Çek</button>
+        </div>
+    </div>
+
+    <div class="reset-container">
+        <button class="reset-btn" onclick="sifirla()">TÜMÜNÜ SIFIRLA</button>
+    </div>
+
+    <script>
+        function artir(counterId, btnId) {
+            let sayacElementi = document.getElementById(counterId);
+            let butonElementi = document.getElementById(btnId);
+            let mevcutSayi = parseInt(sayacElementi.innerText);
+
+            if (mevcutSayi < 33) {
+                mevcutSayi++;
+                sayacElementi.innerText = mevcutSayi;
+            }
+
+            if (mevcutSayi === 33) {
+                butonElementi.disabled = true;
+                butonElementi.innerText = "Tamamlandı";
+            }
+        }
+
+        function sifirla() {
+            // Sayıları sıfırla
+            document.getElementById('count1').innerText = "0";
+            document.getElementById('count2').innerText = "0";
+            document.getElementById('count3').innerText = "0";
+
+            // Butonları tekrar aktif et
+            const butonlar = ['btn1', 'btn2', 'btn3'];
+            butonlar.forEach(id => {
+                let btn = document.getElementById(id);
+                btn.disabled = false;
+                btn.innerText = "Çek";
+            });
+        }
+    </script>
+
+</body>
+</html>
